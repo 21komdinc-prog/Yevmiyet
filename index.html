@@ -1,0 +1,3190 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Yevmiye Takip</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #075E54;
+            --primary-dark: #054C44;
+            --secondary: #128C7E;
+            --success: #25D366;
+            --warning: #f39c12;
+            --danger: #e74c3c;
+            --bg: #ECE5DD;
+            --white: #FFFFFF;
+            --text: #111b21;
+            --text-light: #667781;
+            --border: #e9edef;
+            --shadow: rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            padding-bottom: 80px;
+        }
+
+        /* Header */
+        .header {
+            background: var(--primary);
+            color: var(--white);
+            padding: 16px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .header h1 {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .header-icon {
+            font-size: 20px;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 50%;
+            transition: background 0.2s;
+        }
+
+        .header-icon:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 16px;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 12px;
+            box-shadow: 0 1px 3px var(--shadow);
+        }
+
+        .card-title {
+            font-size: 14px;
+            color: var(--text-light);
+            margin-bottom: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Quote Card */
+        .quote-card {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: var(--white);
+        }
+
+        .quote-card .card-title {
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 8px;
+        }
+
+        .quote-text {
+            font-size: 15px;
+            line-height: 1.6;
+            font-style: italic;
+            margin-bottom: 12px;
+        }
+
+        .quote-source {
+            font-size: 12px;
+            opacity: 0.8;
+            text-align: right;
+        }
+
+        .refresh-btn {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: var(--white);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: background 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .refresh-btn:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        /* Welcome Card */
+        .welcome-card {
+            background: var(--white);
+            padding: 16px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            box-shadow: 0 1px 3px var(--shadow);
+        }
+
+        .welcome-text {
+            font-size: 16px;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .stat-box {
+            background: var(--white);
+            border-radius: 10px;
+            padding: 14px;
+            text-align: center;
+            box-shadow: 0 1px 3px var(--shadow);
+            transition: transform 0.2s;
+        }
+
+        .stat-box:active {
+            transform: scale(0.98);
+        }
+
+        .stat-box.full-width {
+            grid-column: span 2;
+        }
+
+        .stat-icon {
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .stat-icon.green { color: var(--success); }
+        .stat-icon.orange { color: var(--warning); }
+        .stat-icon.red { color: var(--danger); }
+        .stat-icon.primary { color: var(--primary); }
+
+        .stat-value {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: var(--text-light);
+            text-transform: uppercase;
+        }
+
+        .stat-sub {
+            font-size: 10px;
+            color: var(--text-light);
+            margin-top: 2px;
+        }
+
+        /* Balance Card */
+        .balance-card {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .balance-card .stat-value {
+            color: var(--white);
+            font-size: 28px;
+        }
+
+        .balance-card .stat-label {
+            color: rgba(255,255,255,0.8);
+        }
+
+        .balance-details {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            font-size: 12px;
+        }
+
+        .balance-detail {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Calendar */
+        .calendar-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+
+        .calendar-nav {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .calendar-nav-btn {
+            background: none;
+            border: none;
+            font-size: 18px;
+            color: var(--primary);
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 50%;
+            transition: background 0.2s;
+        }
+
+        .calendar-nav-btn:hover {
+            background: rgba(0,0,0,0.05);
+        }
+
+        .calendar-month {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .calendar-weekdays {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 4px;
+            margin-bottom: 8px;
+        }
+
+        .calendar-weekday {
+            text-align: center;
+            font-size: 11px;
+            color: var(--text-light);
+            font-weight: 600;
+            padding: 8px 0;
+        }
+
+        .calendar-days {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 4px;
+        }
+
+        .calendar-day {
+            aspect-ratio: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 13px;
+            position: relative;
+            transition: all 0.2s;
+        }
+
+        .calendar-day:hover {
+            background: rgba(0,0,0,0.05);
+        }
+
+        .calendar-day.empty {
+            cursor: default;
+        }
+
+        .calendar-day.empty:hover {
+            background: none;
+        }
+
+        .calendar-day.worked {
+            background: var(--success);
+            color: var(--white);
+        }
+
+        .calendar-day.partial {
+            border: 2px solid var(--warning);
+            color: var(--warning);
+            font-weight: 600;
+        }
+
+        .calendar-day.partial.worked {
+            background: rgba(37, 211, 102, 0.2);
+        }
+
+        .calendar-day-indicator {
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: var(--white);
+            position: absolute;
+            bottom: 6px;
+        }
+
+        .calendar-day.partial .calendar-day-indicator {
+            background: var(--warning);
+        }
+
+        .calendar-day.has-note .calendar-day-indicator {
+            background: var(--primary);
+            width: 6px;
+            height: 6px;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 16px;
+            background: var(--bg);
+            padding: 4px;
+            border-radius: 10px;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 12px;
+            text-align: center;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-light);
+            background: none;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .tab.active {
+            background: var(--white);
+            color: var(--primary);
+            box-shadow: 0 1px 3px var(--shadow);
+        }
+
+        /* List Items */
+        .list-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 14px;
+            background: var(--white);
+            border-radius: 10px;
+            margin-bottom: 8px;
+            box-shadow: 0 1px 2px var(--shadow);
+        }
+
+        .list-item-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .list-item-icon.green {
+            background: rgba(37, 211, 102, 0.15);
+            color: var(--success);
+        }
+
+        .list-item-icon.orange {
+            background: rgba(243, 156, 18, 0.15);
+            color: var(--warning);
+        }
+
+        .list-item-content {
+            flex: 1;
+        }
+
+        .list-item-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 4px;
+        }
+
+        .list-item-desc {
+            font-size: 12px;
+            color: var(--text-light);
+        }
+
+        .list-item-amount {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--success);
+        }
+
+        .list-item-amount.negative {
+            color: var(--warning);
+        }
+
+        .list-item-delete {
+            background: none;
+            border: none;
+            color: var(--text-light);
+            cursor: pointer;
+            padding: 8px;
+            font-size: 14px;
+            opacity: 0.6;
+            transition: opacity 0.2s;
+        }
+
+        .list-item-delete:hover {
+            opacity: 1;
+            color: var(--danger);
+        }
+
+        /* Summary Card */
+        .summary-card {
+            background: var(--bg);
+            border-radius: 10px;
+            padding: 14px;
+            margin-top: 16px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 6px 0;
+            font-size: 13px;
+        }
+
+        .summary-row.total {
+            border-top: 1px solid var(--border);
+            margin-top: 8px;
+            padding-top: 12px;
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        /* Input Form */
+        .input-group {
+            margin-bottom: 16px;
+        }
+
+        .input-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 12px 14px;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            font-size: 15px;
+            transition: border-color 0.2s;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .input-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .radio-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px;
+            background: var(--bg);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 2px solid transparent;
+        }
+
+        .radio-item.active {
+            background: rgba(7, 94, 84, 0.1);
+            border-color: var(--primary);
+        }
+
+        .radio-item input {
+            display: none;
+        }
+
+        .radio-circle {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 2px solid var(--text-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .radio-item.active .radio-circle {
+            border-color: var(--primary);
+        }
+
+        .radio-item.active .radio-circle::after {
+            content: '';
+            width: 10px;
+            height: 10px;
+            background: var(--primary);
+            border-radius: 50%;
+        }
+
+        .radio-content {
+            flex: 1;
+        }
+
+        .radio-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .radio-desc {
+            font-size: 12px;
+            color: var(--text-light);
+            margin-top: 2px;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 14px 24px;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-secondary {
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        .btn-secondary:hover {
+            background: #e0dbd7;
+        }
+
+        .btn-block {
+            width: 100%;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .btn-group .btn {
+            flex: 1;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal {
+            background: var(--white);
+            width: 100%;
+            max-width: 500px;
+            border-radius: 20px 20px 0 0;
+            padding: 20px;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-overlay.active .modal {
+            transform: translateY(0);
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .modal-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--text-light);
+            cursor: pointer;
+            padding: 8px;
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--white);
+            display: flex;
+            justify-content: space-around;
+            padding: 8px 0;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+            z-index: 100;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 6px 16px;
+            cursor: pointer;
+            color: var(--text-light);
+            transition: color 0.2s;
+            position: relative;
+        }
+
+        .nav-item.active {
+            color: var(--primary);
+        }
+
+        .nav-item i {
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+
+        .nav-item span {
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .nav-item .badge {
+            position: absolute;
+            top: 0;
+            right: 8px;
+            background: var(--danger);
+            color: var(--white);
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 10px;
+            font-weight: 700;
+        }
+
+        /* FAB */
+        .fab {
+            position: fixed;
+            bottom: 80px;
+            right: 20px;
+            width: 56px;
+            height: 56px;
+            background: var(--success);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 24px;
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4);
+            cursor: pointer;
+            z-index: 99;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .fab:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 16px rgba(37, 211, 102, 0.5);
+        }
+
+        .fab:active {
+            transform: scale(0.95);
+        }
+
+        /* Quick Actions Menu */
+        .quick-actions {
+            position: fixed;
+            bottom: 150px;
+            right: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            z-index: 98;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+
+        .quick-actions.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .quick-action {
+            background: var(--white);
+            padding: 12px 16px;
+            border-radius: 25px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text);
+            transition: transform 0.2s;
+        }
+
+        .quick-action:hover {
+            transform: scale(1.02);
+        }
+
+        .quick-action i {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+
+        .quick-action i.green {
+            background: rgba(37, 211, 102, 0.15);
+            color: var(--success);
+        }
+
+        .quick-action i.orange {
+            background: rgba(243, 156, 18, 0.15);
+            color: var(--warning);
+        }
+
+        .quick-action i.blue {
+            background: rgba(7, 94, 84, 0.15);
+            color: var(--primary);
+        }
+
+        /* Settings */
+        .settings-section {
+            margin-bottom: 20px;
+        }
+
+        .settings-section-title {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--primary);
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .settings-section-title::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(to right, var(--primary), transparent);
+            opacity: 0.3;
+        }
+
+        .settings-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .settings-card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .settings-card-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .settings-card-icon.green {
+            background: rgba(37, 211, 102, 0.15);
+            color: var(--success);
+        }
+
+        .settings-card-icon.blue {
+            background: rgba(7, 94, 84, 0.15);
+            color: var(--primary);
+        }
+
+        .settings-card-icon.orange {
+            background: rgba(243, 156, 18, 0.15);
+            color: var(--warning);
+        }
+
+        .settings-card-icon.red {
+            background: rgba(231, 76, 60, 0.15);
+            color: var(--danger);
+        }
+
+        .settings-card-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .settings-card-subtitle {
+            font-size: 12px;
+            color: var(--text-light);
+            margin-top: 2px;
+        }
+
+        .settings-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .settings-row:last-child {
+            border-bottom: none;
+        }
+
+        .settings-row-label {
+            font-size: 14px;
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        .settings-row-input {
+            text-align: right;
+            border: 2px solid var(--border);
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--primary);
+            background: var(--bg);
+            width: 140px;
+            transition: all 0.2s;
+        }
+
+        .settings-row-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: var(--white);
+        }
+
+        .settings-btn {
+            width: 100%;
+            padding: 14px 20px;
+            border: none;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            transition: all 0.2s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .settings-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .settings-btn:hover::before {
+            left: 100%;
+        }
+
+        .settings-btn.secondary {
+            background: var(--white);
+            color: var(--text);
+            border: 2px solid var(--border);
+        }
+
+        .settings-btn.secondary:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .settings-btn.danger {
+            background: rgba(231, 76, 60, 0.1);
+            color: var(--danger);
+            border: 2px solid rgba(231, 76, 60, 0.3);
+        }
+
+        .settings-btn.danger:hover {
+            background: rgba(231, 76, 60, 0.2);
+        }
+
+        .settings-info {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 12px;
+            background: rgba(7, 94, 84, 0.08);
+            border-radius: 10px;
+            margin-bottom: 16px;
+        }
+
+        .settings-info i {
+            color: var(--primary);
+            font-size: 16px;
+            margin-top: 2px;
+        }
+
+        .settings-info-text {
+            font-size: 12px;
+            color: var(--text-light);
+            line-height: 1.5;
+        }
+
+        /* Stats Detail Card */
+        .stats-detail-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .stats-detail-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--bg);
+        }
+
+        .stats-detail-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .stats-detail-title i {
+            font-size: 18px;
+        }
+
+        .stats-detail-badge {
+            background: var(--primary);
+            color: var(--white);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .stats-detail-section {
+            margin-bottom: 20px;
+        }
+
+        .stats-detail-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .stats-detail-section-title {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .stats-detail-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 12px;
+            background: var(--bg);
+            border-radius: 10px;
+            margin-bottom: 8px;
+        }
+
+        .stats-detail-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .stats-detail-label {
+            font-size: 13px;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .stats-detail-label i {
+            width: 20px;
+            text-align: center;
+            color: var(--text-light);
+        }
+
+        .stats-detail-value {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .stats-detail-value.green { color: var(--success); }
+        .stats-detail-value.orange { color: var(--warning); }
+        .stats-detail-value.primary { color: var(--primary); }
+
+        .stats-history-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px;
+            background: var(--bg);
+            border-radius: 12px;
+            margin-bottom: 10px;
+        }
+
+        .stats-history-month {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .stats-history-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .stats-history-icon.green { background: rgba(37, 211, 102, 0.15); color: var(--success); }
+        .stats-history-icon.orange { background: rgba(243, 156, 18, 0.15); color: var(--warning); }
+        .stats-history-icon.primary { background: rgba(7, 94, 84, 0.15); color: var(--primary); }
+
+        .stats-history-info h4 {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 2px;
+        }
+
+        .stats-history-info p {
+            font-size: 12px;
+            color: var(--text-light);
+        }
+
+        .stats-history-amount {
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .stats-history-amount.positive { color: var(--success); }
+        .stats-history-amount.negative { color: var(--danger); }
+        .stats-history-amount.neutral { color: var(--text-light); }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-light);
+        }
+
+        .empty-state i {
+            font-size: 48px;
+            margin-bottom: 16px;
+            opacity: 0.5;
+        }
+
+        .empty-state p {
+            font-size: 14px;
+        }
+
+        /* Reminder Popup */
+        .reminder-popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--white);
+            padding: 24px;
+            border-radius: 16px;
+            text-align: center;
+            z-index: 2000;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            max-width: 320px;
+            width: 90%;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+
+        .reminder-popup.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .reminder-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+
+        .reminder-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .reminder-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(243, 156, 18, 0.15);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            font-size: 28px;
+            color: var(--warning);
+        }
+
+        .reminder-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+
+        .reminder-text {
+            font-size: 14px;
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+
+        .reminder-btn {
+            padding: 12px 24px;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            margin: 4px;
+            transition: all 0.2s;
+        }
+
+        .reminder-btn.primary {
+            background: var(--success);
+            color: var(--white);
+        }
+
+        .reminder-btn.secondary {
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--text);
+            color: var(--white);
+            padding: 14px 24px;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 500;
+            z-index: 3000;
+            opacity: 0;
+            transition: all 0.3s;
+        }
+
+        .toast.active {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        /* Hidden file input */
+        .hidden-input {
+            display: none;
+        }
+
+        /* Page sections */
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Note Input */
+        .note-input {
+            width: 100%;
+            min-height: 100px;
+            padding: 12px;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            font-size: 14px;
+            resize: vertical;
+            font-family: inherit;
+        }
+
+        .note-input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        /* Day Summary in Modal */
+        .day-summary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 12px;
+            padding: 16px;
+            margin: 16px 0;
+            color: var(--white);
+        }
+
+        .day-summary-title {
+            font-size: 11px;
+            opacity: 0.8;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        .day-summary-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 6px 0;
+            font-size: 13px;
+        }
+
+        .day-summary-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 12px;
+            margin-top: 8px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .day-summary-amount {
+            display: flex;
+            align-items: baseline;
+            gap: 4px;
+        }
+
+        .day-summary-amount small {
+            font-size: 12px;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="header-content">
+            <h1><i class="fas fa-calendar-alt"></i> Yevmiye Takip</h1>
+            <div class="header-icon" onclick="showPage('settings')">
+                <i class="fas fa-cog"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Container -->
+    <div class="container">
+        <!-- Ana Sayfa Page -->
+        <div id="page-home" class="page active">
+            <!-- Quote Card -->
+            <div class="card quote-card">
+                <div class="card-title">Günün Ayeti / Hadisi</div>
+                <div class="quote-text" id="quote-text">"Hiç şüphesiz, zorlukla beraber bir kolaylık vardır."</div>
+                <div class="quote-source" id="quote-source">İnşirah Suresi, 6. Ayet</div>
+                <button class="refresh-btn" onclick="refreshQuote()">
+                    <i class="fas fa-sync-alt"></i> Yeni
+                </button>
+            </div>
+
+            <!-- Welcome Card -->
+            <div class="welcome-card">
+                <div class="welcome-text" id="welcome-text">Merhaba, Emekçi Kardeşim! 👋</div>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-box" onclick="showPage('calendar')">
+                    <div class="stat-icon green"><i class="fas fa-calendar-check"></i></div>
+                    <div class="stat-value" id="stat-days">0</div>
+                    <div class="stat-label">Yevmiye Günü</div>
+                    <div class="stat-sub" id="stat-days-amount">₺0</div>
+                </div>
+
+                <div class="stat-box" onclick="showPage('calendar')">
+                    <div class="stat-icon orange"><i class="fas fa-clock"></i></div>
+                    <div class="stat-value" id="stat-hours">0</div>
+                    <div class="stat-label">Mesai Saati</div>
+                    <div class="stat-sub" id="stat-hours-amount">₺0</div>
+                </div>
+
+                <div class="stat-box full-width" onclick="showPage('advances')">
+                    <div class="stat-icon primary"><i class="fas fa-money-bill-wave"></i></div>
+                    <div class="stat-value" id="stat-total">₺0</div>
+                    <div class="stat-label">Toplam Kazanç</div>
+                    <div class="stat-sub">Bu ay kazandığınız toplam</div>
+                </div>
+
+                <div class="stat-box" onclick="showPage('advances')">
+                    <div class="stat-icon orange"><i class="fas fa-hand-holding-usd"></i></div>
+                    <div class="stat-value" id="stat-advance">₺0</div>
+                    <div class="stat-label">Alınan Avans</div>
+                    <div class="stat-sub" id="stat-advance-count">0 avans</div>
+                </div>
+
+                <div class="stat-box" onclick="showPage('advances')">
+                    <div class="stat-icon red"><i class="fas fa-history"></i></div>
+                    <div class="stat-value" id="stat-carry">₺0</div>
+                    <div class="stat-label">Önceki Ay Devir</div>
+                    <div class="stat-sub">Geçen aydan</div>
+                </div>
+
+                <div class="stat-box" onclick="showPage('advances')">
+                    <div class="stat-icon" style="color: var(--primary);"><i class="fas fa-coins"></i></div>
+                    <div class="stat-value" id="stat-grand-total">₺0</div>
+                    <div class="stat-label">Genel Alacak</div>
+                    <div class="stat-sub">Tüm zamanlardan</div>
+                </div>
+
+                <div class="card balance-card full-width">
+                    <div class="stat-icon" style="color: rgba(255,255,255,0.8);"><i class="fas fa-wallet"></i></div>
+                    <div class="stat-value" id="stat-balance">₺0</div>
+                    <div class="stat-label">Kalan Bakiye</div>
+                    <div class="balance-details">
+                        <div class="balance-detail">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>Toplam Hak: <strong id="stat-total-right">₺0</strong></span>
+                        </div>
+                        <div class="balance-detail">
+                            <i class="fas fa-minus-circle"></i>
+                            <span>Alınan: <strong id="stat-total-taken">₺0</strong></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Stats Detail Card -->
+            <div class="stats-detail-card" id="stats-detail-card" style="display: none;">
+                <div class="stats-detail-header">
+                    <div class="stats-detail-title"><i class="fas fa-chart-pie"></i> Detaylı İstatistikler</div>
+                    <div class="stats-detail-badge" id="stats-detail-month">Ocak 2026</div>
+                </div>
+                
+                <div class="stats-detail-section">
+                    <div class="stats-detail-section-title"><i class="fas fa-money-bill-wave"></i> Bu Ay Kazanç</div>
+                    <div class="stats-detail-row">
+                        <span class="stats-detail-label"><i class="fas fa-calendar-check"></i> Tam Gün Çalışma</span>
+                        <span class="stats-detail-value green" id="detail-days">0 gün × ₺0 = ₺0</span>
+                    </div>
+                    <div class="stats-detail-row">
+                        <span class="stats-detail-label"><i class="fas fa-clock"></i> Mesai (Fazla Mesai)</span>
+                        <span class="stats-detail-value orange" id="detail-hours">0 saat × ₺0 = ₺0</span>
+                    </div>
+                    <div class="stats-detail-row">
+                        <span class="stats-detail-label"><i class="fas fa-coins"></i> Toplam Kazanç</span>
+                        <span class="stats-detail-value primary" id="detail-total">₺0</span>
+                    </div>
+                </div>
+
+                <div class="stats-detail-section">
+                    <div class="stats-detail-section-title"><i class="fas fa-hand-holding-usd"></i> Avans Durumu</div>
+                    <div class="stats-detail-row">
+                        <span class="stats-detail-label"><i class="fas fa-history"></i> Önceki Ay Devir</span>
+                        <span class="stats-detail-value" id="detail-carry">₺0</span>
+                    </div>
+                    <div class="stats-detail-row">
+                        <span class="stats-detail-label"><i class="fas fa-download"></i> Alınan Avans</span>
+                        <span class="stats-detail-value orange" id="detail-advance">₺0</span>
+                    </div>
+                    <div class="stats-detail-row" style="background: rgba(7, 94, 84, 0.1);">
+                        <span class="stats-detail-label" style="font-weight: 600;"><i class="fas fa-wallet"></i> Kalan Bakiye</span>
+                        <span class="stats-detail-value primary" style="font-size: 16px;" id="detail-balance">₺0</span>
+                    </div>
+                </div>
+
+                <div class="stats-detail-section">
+                    <div class="stats-detail-section-title"><i class="fas fa-coins"></i> Genel Durum (Tüm Zamanlar)</div>
+                    <div class="stats-detail-row">
+                        <span class="stats-detail-label"><i class="fas fa-wallet"></i> Toplam Alacak</span>
+                        <span class="stats-detail-value primary" id="detail-grand-total">₺0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats History Card -->
+            <div class="stats-detail-card" id="stats-history-card" style="display: none;">
+                <div class="stats-detail-header">
+                    <div class="stats-detail-title"><i class="fas fa-history"></i> Geçmiş Aylar</div>
+                    <div class="stats-detail-badge">Özet</div>
+                </div>
+                <div id="stats-history-list">
+                    <!-- History items will be rendered here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Mesai (Takvim) Page -->
+        <div id="page-calendar" class="page">
+            <div class="card">
+                <div class="calendar-header">
+                    <div class="calendar-nav">
+                        <button class="calendar-nav-btn" onclick="changeMonth(-1)">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <span class="calendar-month" id="calendar-month">Ocak 2026</span>
+                        <button class="calendar-nav-btn" onclick="changeMonth(1)">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="calendar-weekdays">
+                    <div class="calendar-weekday">Pzt</div>
+                    <div class="calendar-weekday">Sal</div>
+                    <div class="calendar-weekday">Çar</div>
+                    <div class="calendar-weekday">Per</div>
+                    <div class="calendar-weekday">Cum</div>
+                    <div class="calendar-weekday">Cmt</div>
+                    <div class="calendar-weekday">Paz</div>
+                </div>
+
+                <div class="calendar-days" id="calendar-days">
+                    <!-- Calendar days will be rendered here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Avans Page -->
+        <div id="page-advances" class="page">
+            <div class="tabs">
+                <button class="tab active" data-tab="taken" onclick="switchAdvanceTab('taken')">
+                    Alınanlar
+                </button>
+                <button class="tab" data-tab="pending" onclick="switchAdvanceTab('pending')">
+                    Alınacaklar
+                </button>
+            </div>
+
+            <div id="advances-list">
+                <!-- Advances will be rendered here -->
+            </div>
+
+            <div class="summary-card" id="advances-summary">
+                <!-- Summary will be rendered here -->
+            </div>
+        </div>
+
+        <!-- Notlar Page -->
+        <div id="page-notes" class="page">
+            <div id="notes-list">
+                <!-- Notes will be rendered here -->
+            </div>
+        </div>
+
+        <!-- Ayarlar Page -->
+        <div id="page-settings" class="page">
+            <div class="settings-section">
+                <div class="settings-section-title"><i class="fas fa-user"></i> Profil Bilgileri</div>
+                <div class="settings-card">
+                    <div class="settings-card-header">
+                        <div class="settings-card-icon green">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <div>
+                            <div class="settings-card-title">Kullanıcı Adı</div>
+                            <div class="settings-card-subtitle">Hoş geldin mesajında görünecek</div>
+                        </div>
+                    </div>
+                    <div class="settings-row">
+                        <span class="settings-row-label">İsminiz</span>
+                        <input type="text" class="settings-row-input" id="setting-name" placeholder="İsminiz" onchange="saveSettings()">
+                    </div>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <div class="settings-section-title"><i class="fas fa-coins"></i> Ücret Ayarları</div>
+                <div class="settings-card">
+                    <div class="settings-card-header">
+                        <div class="settings-card-icon blue">
+                            <i class="fas fa-money-bill-wave"></i>
+                        </div>
+                        <div>
+                            <div class="settings-card-title">Günlük Kazanç</div>
+                            <div class="settings-card-subtitle">Tam gün çalışma ücreti</div>
+                        </div>
+                    </div>
+                    <div class="settings-row">
+                        <span class="settings-row-label"><i class="fas fa-calendar-check"></i> Günlük Yevmiye</span>
+                        <input type="number" class="settings-row-input" id="setting-daily" placeholder="0 TL" onchange="saveSettings()">
+                    </div>
+                    <div class="settings-row">
+                        <span class="settings-row-label"><i class="fas fa-clock"></i> Saatlik Mesai</span>
+                        <input type="number" class="settings-row-input" id="setting-hourly" placeholder="0 TL" onchange="saveSettings()">
+                    </div>
+                </div>
+                
+                <div class="settings-info">
+                    <i class="fas fa-lightbulb"></i>
+                    <div class="settings-info-text">
+                        Bir gün için hem tam gün hem mesai girebilirsiniz. Örneğin: 8 saat normal + 2 saat mesai = Toplam kazanç otomatik hesaplanır.
+                    </div>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <div class="settings-section-title"><i class="fas fa-database"></i> Veri Yönetimi</div>
+                <div class="settings-card">
+                    <div class="settings-card-header">
+                        <div class="settings-card-icon orange">
+                            <i class="fas fa-download"></i>
+                        </div>
+                        <div>
+                            <div class="settings-card-title">Yedekleme</div>
+                            <div class="settings-card-subtitle">Verilerinizi koruyun</div>
+                        </div>
+                    </div>
+                    <button class="settings-btn secondary" onclick="backupData()">
+                        <i class="fas fa-file-export"></i> Verileri Yedekle (İndir)
+                    </button>
+                    <button class="settings-btn secondary" onclick="document.getElementById('restore-input').click()">
+                        <i class="fas fa-file-import"></i> Verileri Geri Yükle
+                    </button>
+                    <input type="file" id="restore-input" class="hidden-input" accept=".json" onchange="restoreData(this)">
+                </div>
+
+                <div class="settings-card">
+                    <div class="settings-card-header">
+                        <div class="settings-card-icon red">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div>
+                            <div class="settings-card-title">Tehlikeli Bölge</div>
+                            <div class="settings-card-subtitle">Dikkat gerektirir</div>
+                        </div>
+                    </div>
+                    <button class="settings-btn danger" onclick="clearAllData()">
+                        <i class="fas fa-trash-alt"></i> Tüm Verileri Sil
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav">
+        <div class="nav-item active" data-page="home" onclick="showPage('home')">
+            <i class="fas fa-home"></i>
+            <span>Ana Sayfa</span>
+        </div>
+        <div class="nav-item" data-page="calendar" onclick="showPage('calendar')">
+            <i class="fas fa-calendar-alt"></i>
+            <span>Mesai</span>
+        </div>
+        <div class="nav-item" data-page="advances" onclick="showPage('advances')">
+            <i class="fas fa-money-bill-wave"></i>
+            <span>Avans</span>
+        </div>
+        <div class="nav-item" data-page="notes" onclick="showPage('notes')">
+            <i class="fas fa-sticky-note"></i>
+            <span>Notlar</span>
+            <span class="badge" id="notes-badge" style="display: none;">0</span>
+        </div>
+        <div class="nav-item" data-page="settings" onclick="showPage('settings')">
+            <i class="fas fa-cog"></i>
+            <span>Ayarlar</span>
+        </div>
+    </div>
+
+    <!-- FAB -->
+    <div class="fab" onclick="toggleQuickActions()">
+        <i class="fas fa-plus"></i>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="quick-actions" id="quick-actions">
+        <div class="quick-action" onclick="openDayModal(); toggleQuickActions();">
+            <div class="i green"><i class="fas fa-calendar-plus"></i></div>
+            <span>Gün Ekle</span>
+        </div>
+        <div class="quick-action" onclick="openAdvanceModal(); toggleQuickActions();">
+            <div class="i orange"><i class="fas fa-hand-holding-usd"></i></div>
+            <span>Avans Ekle</span>
+        </div>
+        <div class="quick-action" onclick="openNoteModal(); toggleQuickActions();">
+            <div class="i blue"><i class="fas fa-edit"></i></div>
+            <span>Not Ekle</span>
+        </div>
+    </div>
+
+    <!-- Day Modal -->
+    <div class="modal-overlay" id="day-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title" id="day-modal-title">15 Ocak 2026</h3>
+                <button class="modal-close" onclick="closeModal('day-modal')">&times;</button>
+            </div>
+
+            <!-- Tam Gün Çalışma -->
+            <div class="input-group">
+                <label class="input-label"><i class="fas fa-calendar-check"></i> Çalışma Durumu</label>
+                <div class="toggle-container" style="display: flex; align-items: center; gap: 12px; padding: 14px; background: rgba(37, 211, 102, 0.1); border-radius: 10px; border: 2px solid var(--success);">
+                    <div style="flex: 1;">
+                        <div style="font-weight: 600; color: var(--text);">Tam Gün Çalışma</div>
+                        <div style="font-size: 12px; color: var(--text-light);" id="fullday-desc">Günlük yevmiye ile</div>
+                    </div>
+                    <label style="position: relative; width: 50px; height: 28px;">
+                        <input type="checkbox" id="fullday-toggle" checked onchange="toggleFullDay()" style="opacity: 0; width: 0; height: 0;">
+                        <span style="position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: var(--success); transition: 0.4s; border-radius: 28px;">
+                            <span style="position: absolute; content: ''; height: 20px; width: 20px; left: 26px; bottom: 4px; background-color: white; transition: 0.4s; border-radius: 50%;"></span>
+                        </span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Mesai Saatleri -->
+            <div class="input-group">
+                <label class="input-label"><i class="fas fa-clock"></i> Mesai (Fazla Mesai)</label>
+                <div style="padding: 14px; background: var(--bg); border-radius: 10px;">
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                        <div style="flex: 1;">
+                            <div style="font-size: 12px; color: var(--text-light); margin-bottom: 8px;">Çalışılan fazla saat</div>
+                            <div style="display: flex; align-items: center; gap: 8px;">
+                                <input type="number" id="day-overtime-hours" value="0" min="0" max="24" style="width: 70px; padding: 10px; border: 2px solid var(--border); border-radius: 8px; text-align: center; font-size: 16px; font-weight: 600;" onchange="updateDaySummary()">
+                                <span style="font-size: 14px; color: var(--text-light);">saat</span>
+                            </div>
+                        </div>
+                        <div style="text-align: right;">
+                            <div style="font-size: 12px; color: var(--text-light); margin-bottom: 8px;">Mesai tutarı</div>
+                            <div style="font-size: 18px; font-weight: 700; color: var(--warning);" id="overtime-amount">₺0</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Manuel Tutar (Alternatif) -->
+            <div class="input-group" style="margin-top: 12px;">
+                <label class="input-label" style="cursor: pointer;" onclick="toggleManualAmount()"><i class="fas fa-edit"></i> Alternatif: Manuel Tutar</label>
+                <div id="manual-amount-section" style="display: none; padding: 14px; background: rgba(7, 94, 84, 0.05); border-radius: 10px; border: 2px dashed var(--primary);">
+                    <input type="number" class="input-field" id="day-amount" placeholder="Farklı bir tutar girin" onchange="updateDaySummary()">
+                    <div style="font-size: 11px; color: var(--text-light); margin-top: 8px;">
+                        <i class="fas fa-info-circle"></i> Bu seçenek mesai yerine kullanılabilir. Her ikisi de doluysa manuel tutar öncelikli olur.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Özet -->
+            <div class="day-summary" id="day-summary">
+                <div class="day-summary-title">Günlük Kazanç Özeti</div>
+                <div class="day-summary-row">
+                    <span><i class="fas fa-calendar-check"></i> Tam Gün (Yevmiye)</span>
+                    <span id="summary-fullday">₺0</span>
+                </div>
+                <div class="day-summary-row">
+                    <span><i class="fas fa-clock"></i> Mesai</span>
+                    <span id="summary-overtime">₺0</span>
+                </div>
+                <div class="day-summary-row" id="summary-manual-row" style="display: none;">
+                    <span><i class="fas fa-edit"></i> Manuel</span>
+                    <span id="summary-manual">₺0</span>
+                </div>
+                <div class="day-summary-total">
+                    <span>TOPLAM</span>
+                    <div class="day-summary-amount">
+                        <small>₺</small>
+                        <span id="summary-total">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Not -->
+            <div class="input-group">
+                <label class="input-label">Not (İsteğe Bağlı)</label>
+                <textarea class="note-input" id="day-note" placeholder="Bu gün için bir not ekle..."></textarea>
+            </div>
+
+            <div class="btn-group">
+                <button class="btn btn-secondary" onclick="deleteWorkLog()"><i class="fas fa-trash"></i> Sil</button>
+                <button class="btn btn-primary" onclick="saveWorkLog()"><i class="fas fa-check"></i> Kaydet</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Advance Modal -->
+    <div class="modal-overlay" id="advance-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Avans Ekle</h3>
+                <button class="modal-close" onclick="closeModal('advance-modal')">&times;</button>
+            </div>
+
+            <div class="input-group">
+                <label class="input-label">Tür</label>
+                <div class="radio-group">
+                    <label class="radio-item active" data-advance-type="taken" onclick="selectAdvanceType('taken')">
+                        <input type="radio" name="advance-type" value="taken" checked>
+                        <div class="radio-circle"></div>
+                        <div class="radio-content">
+                            <div class="radio-title">Alınan Avans</div>
+                            <div class="radio-desc">Cebinize giren para</div>
+                        </div>
+                    </label>
+                    <label class="radio-item" data-advance-type="pending" onclick="selectAdvanceType('pending')">
+                        <input type="radio" name="advance-type" value="pending">
+                        <div class="radio-circle"></div>
+                        <div class="radio-content">
+                            <div class="radio-title">Alınacak Avans</div>
+                            <div class="radio-desc">Bekleyen talep</div>
+                        </div>
+                    </label>
+                </div>
+            </div>
+
+            <div class="input-row">
+                <div class="input-group">
+                    <label class="input-label">Tutar (TL)</label>
+                    <input type="number" class="input-field" id="advance-amount" placeholder="0">
+                </div>
+                <div class="input-group">
+                    <label class="input-label">Tarih</label>
+                    <input type="date" class="input-field" id="advance-date">
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label class="input-label">Açıklama</label>
+                <input type="text" class="input-field" id="advance-desc" placeholder="Ne için?">
+            </div>
+
+            <div class="btn-group">
+                <button class="btn btn-primary" onclick="saveAdvance()">Ekle</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Note Modal -->
+    <div class="modal-overlay" id="note-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Not Ekle</h3>
+                <button class="modal-close" onclick="closeModal('note-modal')">&times;</button>
+            </div>
+
+            <div class="input-group">
+                <label class="input-label">Tarih</label>
+                <input type="date" class="input-field" id="note-date">
+            </div>
+
+            <div class="input-group">
+                <label class="input-label">Notunuz</label>
+                <textarea class="note-input" id="note-content" placeholder="Bugün ne yaptınız?"></textarea>
+            </div>
+
+            <div class="btn-group">
+                <button class="btn btn-primary" onclick="saveNote()">Kaydet</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reminder Popup -->
+    <div class="reminder-overlay" id="reminder-overlay" onclick="closeReminder()"></div>
+    <div class="reminder-popup" id="reminder-popup">
+        <div class="reminder-icon">🌙</div>
+        <div class="reminder-title">Günaydın!</div>
+        <div class="reminder-text">Bugün çalıştın mı? Bir not eklemeyi unutma!</div>
+        <button class="reminder-btn primary" onclick="addTodayAndClose()">Evet, Çalıştım</button>
+        <button class="reminder-btn secondary" onclick="openNoteModal(); closeReminder();">Not Ekle</button>
+        <button class="reminder-btn secondary" onclick="closeReminder()">Kapat</button>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">Kaydedildi!</div>
+
+    <script>
+        // ==================== DATA ====================
+        const quotes = [
+            { text: "Hiç şüphesiz, zorlukla beraber bir kolaylık vardır.", source: "İnşirah Suresi, 6. Ayet", type: "verse" },
+            { text: "O, sizi yerden yarattı, sizi onunla imtihan edecek ve sizi yine kendisine döndürecektir.", source: "Talak Suresi, 12", type: "verse" },
+            { text: "Sabredenlere müjdele! Onlar sıkıntıya uğradıklarında: 'Şüphesiz biz Allah'a aitiz ve şüphesiz ona döneceğiz' derler.", source: "Bakara Suresi, 155-156", type: "verse" },
+            { text: "Sizden biriniz eliyle bir şey tutmadan, ayağıyla bir yere basmadan hesabı sorulmayacağı gün gelmeden önce, rızkınızı helal yoldan kazanmaya çalışın.", source: "Hz. Peygamber (s.a.v.)", type: "hadith" },
+            { text: "Müminin durumu hayret vericidir! Onun her işi hayırdır. Bu durum sadece mümine özgüdür. Bollukta şükreder, sıkıntıda sabreder.", source: "Hz. Peygamber (s.a.v.)", type: "hadith" },
+            { text: "Kolaylık göster, zorluk çıkarma; birbirinize müjde verin ve nefret ederek birbirinizden ayrılmayın.", source: "Hz. Peygamber (s.a.v.)", type: "hadith" },
+            { text: "Kendiniz için istediğinizi mümin kardeşiniz için de isteyin.", source: "Hz. Peygamber (s.a.v.)", type: "hadith" },
+            { text: "Dünya, dört şeyin değerini bilenler için güzeldir: İhtiyarlığın değerini bilen genç, hastalığın değerini bilen sağlıklı, fakirliğin değerini bilen zengin ve ayrılığın değerini bilen yolcu.", source: "Hz. Ali (r.a.)", type: "hadith" },
+            { text: "Çalışmak, bir Müslüman için hem ibadet hem de kurtuluş sebebidir.", source: "İmam Şafiî", type: "verse" },
+            { text: "Eli boş dönen, ancak eli boş olan kimsedir. Kazanç elde etmek için çalışmayan, aslında dünyanın nimetlerinden mahrum kalmıştır.", source: "Hz. Ali (r.a.)", type: "hadith" }
+        ];
+
+        // ==================== STATE ====================
+        let currentDate = new Date();
+        let currentMonth = new Date();
+        let selectedDate = null;
+        let selectedDayType = 'fullday';
+        let selectedAdvanceType = 'taken';
+        let advanceTab = 'taken';
+
+        // ==================== STORAGE ====================
+        function getData(key) {
+            const data = localStorage.getItem('yt_' + key);
+            return data ? JSON.parse(data) : null;
+        }
+
+        function setData(key, value) {
+            localStorage.setItem('yt_' + key, JSON.stringify(value));
+        }
+
+        function getSettings() {
+            return {
+                name: getData('settings')?.name || 'Emekçi Kardeşim',
+                dailyWage: getData('settings')?.dailyWage || 0,
+                hourlyWage: getData('settings')?.hourlyWage || 0
+            };
+        }
+
+        function saveSettings() {
+            const settings = {
+                name: document.getElementById('setting-name').value || 'Emekçi Kardeşim',
+                dailyWage: parseFloat(document.getElementById('setting-daily').value) || 0,
+                hourlyWage: parseFloat(document.getElementById('setting-hourly').value) || 0
+            };
+            setData('settings', settings);
+            updateStats();
+            updateCalendar();
+            updateDayModalDesc();
+        }
+
+        function getWorkLogs() {
+            return getData('workLogs') || {};
+        }
+
+        function saveWorkLogData(logs) {
+            setData('workLogs', logs);
+        }
+
+        function getAdvances() {
+            return getData('advances') || { taken: [], pending: [] };
+        }
+
+        function saveAdvances(advances) {
+            setData('advances', advances);
+        }
+
+        function getNotes() {
+            return getData('notes') || [];
+        }
+
+        function saveNotes(notes) {
+            setData('notes', notes);
+        }
+
+        function getCarryOver() {
+            return getData('carryOver') || { amount: 0, month: null };
+        }
+
+        // ==================== INIT ====================
+        function init() {
+            // Load settings
+            const settings = getSettings();
+            document.getElementById('setting-name').value = settings.name;
+            document.getElementById('setting-daily').value = settings.dailyWage;
+            document.getElementById('setting-hourly').value = settings.hourlyWage;
+
+            // Set default dates
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('advance-date').value = today;
+            document.getElementById('note-date').value = today;
+
+            // Update UI
+            updateWelcome();
+            refreshQuote();
+            updateStats();
+            updateCalendar();
+            renderAdvances();
+            renderNotes();
+            checkReminder();
+
+            // Check for month change and update carry over
+            checkMonthChange();
+        }
+
+        // ==================== QUOTE ====================
+        function refreshQuote() {
+            const randomQuote = quotes[Math.floor(Math.random() * quotes.length)];
+            document.getElementById('quote-text').textContent = `"${randomQuote.text}"`;
+            document.getElementById('quote-source').textContent = randomQuote.source;
+        }
+
+        // ==================== WELCOME ====================
+        function updateWelcome() {
+            const settings = getSettings();
+            const hour = new Date().getHours();
+            let greeting = 'Merhaba';
+            if (hour >= 5 && hour < 12) greeting = 'Günaydın';
+            else if (hour >= 12 && hour < 18) greeting = 'Tünaydın';
+            else if (hour >= 18 && hour < 22) greeting = 'İyi Akşamlar';
+            else greeting = 'İyi Geceler';
+
+            document.getElementById('welcome-text').textContent = `${greeting}, ${settings.name}! 👋`;
+        }
+
+        // ==================== STATS ====================
+        function updateStats() {
+            const settings = getSettings();
+            const logs = getWorkLogs();
+            const advances = getAdvances();
+            const carryOver = getCarryOver();
+
+            let totalDays = 0;
+            let totalHours = 0;
+            let totalAmount = 0;
+
+            const now = new Date();
+            const currentYear = now.getFullYear();
+            const currentMonthNum = now.getMonth();
+
+            Object.keys(logs).forEach(date => {
+                const [year, monthStr, day] = date.split('-').map(Number);
+                const month = monthStr - 1; // Convert from 1-indexed to 0-indexed
+                if (year === currentYear && month === currentMonthNum) {
+                    const log = logs[date];
+                    
+                    if (log.type) {
+                        // Old format
+                        if (log.type === 'fullday') {
+                            totalDays++;
+                            totalAmount += settings.dailyWage;
+                        } else if (log.type === 'hourly') {
+                            totalHours += log.hours || 0;
+                            totalAmount += (log.hours || 0) * settings.hourlyWage;
+                        } else if (log.type === 'manual') {
+                            totalAmount += log.amount || 0;
+                        }
+                    } else {
+                        // New format
+                        if (log.hasFullDay) {
+                            totalDays++;
+                            totalAmount += settings.dailyWage;
+                        }
+                        if (log.overtimeHours) {
+                            totalHours += log.overtimeHours || 0;
+                            totalAmount += (log.overtimeHours || 0) * settings.hourlyWage;
+                        }
+                        if (log.manualAmount) {
+                            totalAmount = (totalAmount - (log.hasFullDay ? settings.dailyWage : 0) - ((log.overtimeHours || 0) * settings.hourlyWage)) + log.manualAmount;
+                        }
+                    }
+                }
+            });
+
+            let monthAdvances = 0;
+            advances.taken.forEach(adv => {
+                const [year, monthStr, day] = adv.date.split('-').map(Number);
+                const month = monthStr - 1; // Convert from 1-indexed to 0-indexed
+                if (year === currentYear && month === currentMonthNum) {
+                    monthAdvances += adv.amount;
+                }
+            });
+
+            const totalDaysAmount = totalDays * settings.dailyWage;
+            const totalHoursAmount = totalHours * settings.hourlyWage;
+            const grandTotal = totalAmount;
+
+            const totalRight = grandTotal + carryOver.amount;
+            const balance = totalRight - monthAdvances;
+
+            // Calculate grand total from all time
+            let grandTotalAllTime = 0;
+            let allAdvances = 0;
+            let allCarryForward = 0;
+
+            // Sum all earnings from all logs
+            Object.keys(logs).forEach(date => {
+                const [year, monthStr, day] = date.split('-').map(Number);
+                const log = logs[date];
+
+                if (log.type) {
+                    // Old format
+                    if (log.type === 'fullday') {
+                        grandTotalAllTime += settings.dailyWage;
+                    } else if (log.type === 'hourly') {
+                        grandTotalAllTime += (log.hours || 0) * settings.hourlyWage;
+                    } else if (log.type === 'manual') {
+                        grandTotalAllTime += log.amount || 0;
+                    }
+                } else {
+                    // New format
+                    if (log.manualAmount) {
+                        grandTotalAllTime += log.manualAmount;
+                    } else {
+                        if (log.hasFullDay) {
+                            grandTotalAllTime += settings.dailyWage;
+                        }
+                        if (log.overtimeHours) {
+                            grandTotalAllTime += (log.overtimeHours || 0) * settings.hourlyWage;
+                        }
+                    }
+                }
+            });
+
+            // Sum all advances
+            advances.taken.forEach(adv => {
+                allAdvances += adv.amount;
+            });
+
+            // Add carry over amount to grand total
+            grandTotalAllTime += carryOver.amount;
+
+            // Calculate grand balance
+            const grandBalance = grandTotalAllTime - allAdvances;
+
+            // Update DOM
+            document.getElementById('stat-days').textContent = totalDays;
+            document.getElementById('stat-days-amount').textContent = formatMoney(totalDaysAmount);
+
+            document.getElementById('stat-hours').textContent = totalHours;
+            document.getElementById('stat-hours-amount').textContent = formatMoney(totalHoursAmount);
+
+            document.getElementById('stat-total').textContent = formatMoney(grandTotal);
+
+            document.getElementById('stat-advance').textContent = formatMoney(monthAdvances);
+            document.getElementById('stat-advance-count').textContent = `${advances.taken.length} avans`;
+
+            document.getElementById('stat-carry').textContent = formatMoney(carryOver.amount);
+            document.getElementById('stat-grand-total').textContent = formatMoney(grandBalance);
+
+            document.getElementById('stat-balance').textContent = formatMoney(balance);
+            document.getElementById('stat-total-right').textContent = formatMoney(totalRight);
+            document.getElementById('stat-total-taken').textContent = formatMoney(monthAdvances);
+
+            // Show detail and history cards
+            document.getElementById('stats-detail-card').style.display = 'block';
+            document.getElementById('stats-history-card').style.display = 'block';
+            
+            // Update detail card
+            updateStatsDetailCard(totalDays, totalDaysAmount, totalHours, totalHoursAmount, grandTotal, carryOver.amount, monthAdvances, balance, grandBalance);
+            
+            // Render history
+            renderStatsHistory();
+        }
+
+        function formatMoney(amount) {
+            return '₺' + (amount || 0).toLocaleString('tr-TR');
+        }
+
+        // ==================== CALENDAR ====================
+        function changeMonth(delta) {
+            currentMonth.setMonth(currentMonth.getMonth() + delta);
+            updateCalendar();
+        }
+
+        function updateCalendar() {
+            const year = currentMonth.getFullYear();
+            const month = currentMonth.getMonth();
+            const monthNames = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+
+            document.getElementById('calendar-month').textContent = `${monthNames[month]} ${year}`;
+
+            const firstDay = new Date(year, month, 1);
+            const lastDay = new Date(year, month + 1, 0);
+            const startDay = (firstDay.getDay() + 6) % 7; // Convert to Monday start
+            const daysInMonth = lastDay.getDate();
+
+            const logs = getWorkLogs();
+            let html = '';
+
+            // Empty cells for days before first day
+            for (let i = 0; i < startDay; i++) {
+                html += '<div class="calendar-day empty"></div>';
+            }
+
+            // Days of month
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                const log = logs[dateStr];
+                const isToday = dateStr === new Date().toISOString().split('T')[0];
+
+                let classes = 'calendar-day';
+                let indicator = '';
+
+                // Check both old and new format
+                let hasWork = false;
+                let hasOvertime = false;
+                let hasNote = false;
+                
+                if (log) {
+                    // Check old format
+                    if (log.type) {
+                        if (log.type === 'fullday') {
+                            hasWork = true;
+                        } else if (log.type === 'hourly' || log.type === 'manual') {
+                            hasWork = true;
+                            hasOvertime = true;
+                        }
+                    } else {
+                        // New format
+                        if (log.hasFullDay) {
+                            hasWork = true;
+                        }
+                        if (log.overtimeHours && log.overtimeHours > 0) {
+                            hasWork = true;
+                            hasOvertime = true;
+                        }
+                        if (log.manualAmount && log.manualAmount > 0 && !log.hasFullDay && (!log.overtimeHours || log.overtimeHours === 0)) {
+                            hasWork = true;
+                            hasOvertime = true;
+                        }
+                    }
+                    
+                    if (log.note) {
+                        hasNote = true;
+                    }
+                }
+
+                // Apply classes based on work type
+                if (hasWork) {
+                    if (hasOvertime) {
+                        classes += ' partial worked';
+                    } else {
+                        classes += ' worked';
+                    }
+                    
+                    if (hasNote) {
+                        indicator = '<div class="calendar-day-indicator" style="background: var(--primary);"></div>';
+                    } else if (hasOvertime) {
+                        indicator = '<div class="calendar-day-indicator" style="background: var(--warning);"></div>';
+                    } else {
+                        indicator = '<div class="calendar-day-indicator"></div>';
+                    }
+                }
+
+                if (isToday) {
+                    classes += ' today';
+                }
+
+                html += `<div class="${classes}" onclick="openDayModal('${dateStr}')">${day}${indicator}</div>`;
+            }
+
+            document.getElementById('calendar-days').innerHTML = html;
+        }
+
+        function openDayModal(dateStr) {
+            if (!dateStr) {
+                dateStr = new Date().toISOString().split('T')[0];
+            }
+
+            selectedDate = dateStr;
+            const logs = getWorkLogs();
+            const log = logs[dateStr];
+            const date = new Date(dateStr + 'T12:00:00');
+            const options = { day: 'numeric', month: 'long', year: 'numeric' };
+            document.getElementById('day-modal-title').textContent = date.toLocaleDateString('tr-TR', options);
+
+            // Reset form
+            document.getElementById('day-overtime-hours').value = '0';
+            document.getElementById('day-amount').value = '';
+            document.getElementById('day-note').value = '';
+            document.getElementById('manual-amount-section').style.display = 'none';
+
+            if (log) {
+                // Load existing data
+                document.getElementById('fullday-toggle').checked = log.hasFullDay !== false;
+                document.getElementById('day-overtime-hours').value = log.overtimeHours || 0;
+                if (log.manualAmount && log.manualAmount > 0) {
+                    document.getElementById('day-amount').value = log.manualAmount;
+                    document.getElementById('manual-amount-section').style.display = 'block';
+                }
+                document.getElementById('day-note').value = log.note || '';
+            } else {
+                document.getElementById('fullday-toggle').checked = true;
+            }
+
+            updateDayModalDesc();
+            updateDaySummary();
+            document.getElementById('day-modal').classList.add('active');
+        }
+
+        function toggleFullDay() {
+            updateDaySummary();
+        }
+
+        function toggleManualAmount() {
+            const section = document.getElementById('manual-amount-section');
+            section.style.display = section.style.display === 'none' ? 'block' : 'none';
+            if (section.style.display === 'block') {
+                document.getElementById('day-amount').focus();
+            }
+            updateDaySummary();
+        }
+
+        function updateDayModalDesc() {
+            const settings = getSettings();
+            document.getElementById('fullday-desc').textContent = `Günlük yevmiye ile (${formatMoney(settings.dailyWage)})`;
+        }
+
+        function updateDaySummary() {
+            const settings = getSettings();
+            const hasFullDay = document.getElementById('fullday-toggle').checked;
+            const overtimeHours = parseInt(document.getElementById('day-overtime-hours').value) || 0;
+            const manualAmount = parseFloat(document.getElementById('day-amount').value) || 0;
+
+            const dailyWage = settings.dailyWage;
+            const hourlyWage = settings.hourlyWage;
+
+            // Calculate amounts
+            const fullDayAmount = hasFullDay ? dailyWage : 0;
+            const overtimeAmount = overtimeHours * hourlyWage;
+
+            // Update display
+            document.getElementById('fullday-desc').textContent = `${formatMoney(dailyWage)}/gün`;
+            document.getElementById('overtime-amount').textContent = formatMoney(overtimeAmount);
+            document.getElementById('summary-fullday').textContent = formatMoney(fullDayAmount);
+            document.getElementById('summary-overtime').textContent = formatMoney(overtimeAmount);
+
+            const manualRow = document.getElementById('summary-manual-row');
+            if (manualAmount > 0) {
+                manualRow.style.display = 'flex';
+                document.getElementById('summary-manual').textContent = formatMoney(manualAmount);
+            } else {
+                manualRow.style.display = 'none';
+            }
+
+            // Calculate total
+            let total = fullDayAmount + overtimeAmount;
+            if (manualAmount > 0) {
+                total = manualAmount; // Manual amount takes precedence
+            }
+
+            document.getElementById('summary-total').textContent = total.toLocaleString('tr-TR');
+        }
+
+        function saveWorkLog() {
+            const logs = getWorkLogs();
+            const settings = getSettings();
+
+            const hasFullDay = document.getElementById('fullday-toggle').checked;
+            const overtimeHours = parseInt(document.getElementById('day-overtime-hours').value) || 0;
+            const manualAmount = parseFloat(document.getElementById('day-amount').value) || 0;
+            const note = document.getElementById('day-note').value;
+
+            // Calculate total amount
+            let totalAmount = 0;
+            if (manualAmount > 0) {
+                totalAmount = manualAmount;
+            } else {
+                if (hasFullDay) totalAmount += settings.dailyWage;
+                totalAmount += overtimeHours * settings.hourlyWage;
+            }
+
+            // Only save if there's some work done
+            if (hasFullDay || overtimeHours > 0 || manualAmount > 0) {
+                logs[selectedDate] = {
+                    hasFullDay: hasFullDay,
+                    overtimeHours: overtimeHours,
+                    manualAmount: manualAmount > 0 ? manualAmount : null,
+                    amount: totalAmount,
+                    note: note
+                };
+                saveWorkLogData(logs);
+            } else {
+                // Delete if no work
+                delete logs[selectedDate];
+                saveWorkLogData(logs);
+            }
+
+            closeModal('day-modal');
+            
+            // FORCE IMMEDIATE UI UPDATE - Critical fix
+            updateCalendarImmediately();
+            updateStatsImmediately();
+            renderAdvances();
+            showToast('Kaydedildi!');
+        }
+
+        // Immediate UI update functions (critical for real-time updates)
+        function updateCalendarImmediately() {
+            const year = currentMonth.getFullYear();
+            const month = currentMonth.getMonth();
+            const monthNames = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+
+            document.getElementById('calendar-month').textContent = `${monthNames[month]} ${year}`;
+
+            const firstDay = new Date(year, month, 1);
+            const lastDay = new Date(year, month + 1, 0);
+            const startDay = (firstDay.getDay() + 6) % 7;
+            const daysInMonth = lastDay.getDate();
+
+            const logs = getWorkLogs();
+            let html = '';
+
+            for (let i = 0; i < startDay; i++) {
+                html += '<div class="calendar-day empty"></div>';
+            }
+
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                const log = logs[dateStr];
+                const isToday = dateStr === new Date().toISOString().split('T')[0];
+
+                let classes = 'calendar-day';
+                let indicator = '';
+
+                // Check both old and new format
+                let hasWork = false;
+                let hasOvertime = false;
+                let hasNote = false;
+                
+                if (log) {
+                    if (log.type) {
+                        // Old format
+                        if (log.type === 'fullday') {
+                            hasWork = true;
+                        } else if (log.type === 'hourly' || log.type === 'manual') {
+                            hasWork = true;
+                            hasOvertime = true;
+                        }
+                    } else {
+                        // New format
+                        if (log.hasFullDay) {
+                            hasWork = true;
+                        }
+                        if (log.overtimeHours && log.overtimeHours > 0) {
+                            hasWork = true;
+                            hasOvertime = true;
+                        }
+                        if (log.manualAmount && log.manualAmount > 0 && !log.hasFullDay && (!log.overtimeHours || log.overtimeHours === 0)) {
+                            hasWork = true;
+                            hasOvertime = true;
+                        }
+                    }
+                    
+                    if (log.note) {
+                        hasNote = true;
+                    }
+                }
+
+                if (hasWork) {
+                    if (hasOvertime) {
+                        classes += ' partial worked';
+                    } else {
+                        classes += ' worked';
+                    }
+                    
+                    if (hasNote) {
+                        indicator = '<div class="calendar-day-indicator" style="background: var(--primary);"></div>';
+                    } else if (hasOvertime) {
+                        indicator = '<div class="calendar-day-indicator" style="background: var(--warning);"></div>';
+                    } else {
+                        indicator = '<div class="calendar-day-indicator"></div>';
+                    }
+                }
+
+                if (isToday) {
+                    classes += ' today';
+                }
+
+                html += `<div class="${classes}" onclick="openDayModal('${dateStr}')">${day}${indicator}</div>`;
+            }
+
+            document.getElementById('calendar-days').innerHTML = html;
+        }
+
+        function updateStatsImmediately() {
+            const settings = getSettings();
+            const logs = getWorkLogs();
+            const advances = getAdvances();
+            const carryOver = getCarryOver();
+
+            let totalDays = 0;
+            let totalHours = 0;
+            let totalAmount = 0;
+
+            const now = new Date();
+            const currentYear = now.getFullYear();
+            const currentMonthNum = now.getMonth();
+
+            Object.keys(logs).forEach(date => {
+                const [year, monthStr, day] = date.split('-').map(Number);
+                const month = monthStr - 1; // Convert from 1-indexed to 0-indexed
+                if (year === currentYear && month === currentMonthNum) {
+                    const log = logs[date];
+                    
+                    if (log.type) {
+                        // Old format
+                        if (log.type === 'fullday') {
+                            totalDays++;
+                            totalAmount += settings.dailyWage;
+                        } else if (log.type === 'hourly') {
+                            totalHours += log.hours || 0;
+                            totalAmount += (log.hours || 0) * settings.hourlyWage;
+                        } else if (log.type === 'manual') {
+                            totalAmount += log.amount || 0;
+                        }
+                    } else {
+                        // New format
+                        if (log.hasFullDay) {
+                            totalDays++;
+                            totalAmount += settings.dailyWage;
+                        }
+                        if (log.overtimeHours) {
+                            totalHours += log.overtimeHours || 0;
+                            totalAmount += (log.overtimeHours || 0) * settings.hourlyWage;
+                        }
+                        if (log.manualAmount) {
+                            totalAmount = (totalAmount - (log.hasFullDay ? settings.dailyWage : 0) - ((log.overtimeHours || 0) * settings.hourlyWage)) + log.manualAmount;
+                        }
+                    }
+                }
+            });
+
+            // Calculate advances for current month
+            let monthAdvances = 0;
+            advances.taken.forEach(adv => {
+                const [year, monthStr, day] = adv.date.split('-').map(Number);
+                const month = monthStr - 1; // Convert from 1-indexed to 0-indexed
+                if (year === currentYear && month === currentMonthNum) {
+                    monthAdvances += adv.amount;
+                }
+            });
+
+            const totalDaysAmount = totalDays * settings.dailyWage;
+            const totalHoursAmount = totalHours * settings.hourlyWage;
+            const grandTotal = totalAmount;
+
+            const totalRight = grandTotal + carryOver.amount;
+            const balance = totalRight - monthAdvances;
+
+            // Calculate grand total from all time
+            let grandTotalAllTime = 0;
+            let allAdvances = 0;
+            let allCarryForward = 0;
+
+            // Sum all earnings from all logs
+            Object.keys(logs).forEach(date => {
+                const [year, monthStr, day] = date.split('-').map(Number);
+                const log = logs[date];
+
+                if (log.type) {
+                    // Old format
+                    if (log.type === 'fullday') {
+                        grandTotalAllTime += settings.dailyWage;
+                    } else if (log.type === 'hourly') {
+                        grandTotalAllTime += (log.hours || 0) * settings.hourlyWage;
+                    } else if (log.type === 'manual') {
+                        grandTotalAllTime += log.amount || 0;
+                    }
+                } else {
+                    // New format
+                    if (log.manualAmount) {
+                        grandTotalAllTime += log.manualAmount;
+                    } else {
+                        if (log.hasFullDay) {
+                            grandTotalAllTime += settings.dailyWage;
+                        }
+                        if (log.overtimeHours) {
+                            grandTotalAllTime += (log.overtimeHours || 0) * settings.hourlyWage;
+                        }
+                    }
+                }
+            });
+
+            // Sum all advances
+            advances.taken.forEach(adv => {
+                allAdvances += adv.amount;
+            });
+
+            // Add carry over amount to grand total
+            grandTotalAllTime += carryOver.amount;
+
+            // Calculate grand balance
+            const grandBalance = grandTotalAllTime - allAdvances;
+
+            // Update DOM
+            document.getElementById('stat-days').textContent = totalDays;
+            document.getElementById('stat-days-amount').textContent = formatMoney(totalDaysAmount);
+
+            document.getElementById('stat-hours').textContent = totalHours;
+            document.getElementById('stat-hours-amount').textContent = formatMoney(totalHoursAmount);
+
+            document.getElementById('stat-total').textContent = formatMoney(grandTotal);
+
+            document.getElementById('stat-advance').textContent = formatMoney(monthAdvances);
+            document.getElementById('stat-advance-count').textContent = `${advances.taken.length} avans`;
+
+            document.getElementById('stat-carry').textContent = formatMoney(carryOver.amount);
+            document.getElementById('stat-grand-total').textContent = formatMoney(grandBalance);
+
+            document.getElementById('stat-balance').textContent = formatMoney(balance);
+            document.getElementById('stat-total-right').textContent = formatMoney(totalRight);
+            document.getElementById('stat-total-taken').textContent = formatMoney(monthAdvances);
+
+            // Update detail card
+            updateStatsDetailCard(totalDays, totalDaysAmount, totalHours, totalHoursAmount, grandTotal, carryOver.amount, monthAdvances, balance, grandBalance);
+        }
+
+        function updateStatsDetailCard(days, daysAmount, hours, hoursAmount, total, carry, advance, balance, grandTotal) {
+            const settings = getSettings();
+            const detailCard = document.getElementById('stats-detail-card');
+            const now = new Date();
+            const monthNames = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+
+            if (detailCard) {
+                document.getElementById('stats-detail-month').textContent = `${monthNames[now.getMonth()]} ${now.getFullYear()}`;
+                document.getElementById('detail-days').textContent = `${days} gün × ${formatMoney(settings.dailyWage)} = ${formatMoney(daysAmount)}`;
+                document.getElementById('detail-hours').textContent = `${hours} saat × ${formatMoney(settings.hourlyWage)} = ${formatMoney(hoursAmount)}`;
+                document.getElementById('detail-total').textContent = formatMoney(total);
+                document.getElementById('detail-carry').textContent = formatMoney(carry);
+                document.getElementById('detail-advance').textContent = formatMoney(advance);
+                document.getElementById('detail-balance').textContent = formatMoney(balance);
+                document.getElementById('detail-grand-total').textContent = formatMoney(grandTotal);
+            }
+        }
+
+        function renderStatsHistory() {
+            const historyCard = document.getElementById('stats-history-card');
+            if (!historyCard) return;
+            
+            // Get historical data from work logs
+            const logs = getWorkLogs();
+            const advances = getAdvances();
+            const settings = getSettings();
+            
+            // Group by month
+            const monthlyData = {};
+            
+            Object.keys(logs).forEach(date => {
+                const [year, monthStr, day] = date.split('-').map(Number);
+                const month = monthStr - 1; // Convert from 1-indexed to 0-indexed
+                const key = `${year}-${month}`;
+                
+                if (!monthlyData[key]) {
+                    monthlyData[key] = {
+                        year: year,
+                        month: month,
+                        amount: 0,
+                        advances: 0,
+                        balance: 0
+                    };
+                }
+                
+                const log = logs[date];
+                if (log.type) {
+                    // Old format
+                    if (log.type === 'fullday') {
+                        monthlyData[key].amount += settings.dailyWage;
+                    } else if (log.type === 'hourly') {
+                        monthlyData[key].amount += (log.hours || 0) * settings.hourlyWage;
+                    } else if (log.type === 'manual') {
+                        monthlyData[key].amount += log.amount || 0;
+                    }
+                } else {
+                    // New format
+                    if (log.hasFullDay) {
+                        monthlyData[key].amount += settings.dailyWage;
+                    }
+                    if (log.overtimeHours) {
+                        monthlyData[key].amount += (log.overtimeHours || 0) * settings.hourlyWage;
+                    }
+                    if (log.manualAmount) {
+                        monthlyData[key].amount = (monthlyData[key].amount - (log.hasFullDay ? settings.dailyWage : 0) - ((log.overtimeHours || 0) * settings.hourlyWage)) + log.manualAmount;
+                    }
+                }
+            });
+            
+            // Add advances to monthly data
+            advances.taken.forEach(adv => {
+                const [year, monthStr, day] = adv.date.split('-').map(Number);
+                const month = monthStr - 1; // Convert from 1-indexed to 0-indexed
+                const key = `${year}-${month}`;
+                
+                if (!monthlyData[key]) {
+                    monthlyData[key] = {
+                        year: year,
+                        month: month,
+                        amount: 0,
+                        advances: 0,
+                        balance: 0
+                    };
+                }
+                
+                monthlyData[key].advances += adv.amount;
+            });
+            
+            // Calculate balances
+            Object.keys(monthlyData).forEach(key => {
+                monthlyData[key].balance = monthlyData[key].amount - monthlyData[key].advances;
+            });
+            
+            // Sort by date (most recent first)
+            const sortedMonths = Object.values(monthlyData).sort((a, b) => {
+                const dateA = new Date(a.year, a.month);
+                const dateB = new Date(b.year, b.month);
+                return dateB - dateA;
+            });
+            
+            const now = new Date();
+            // Convert to 0-indexed to match storage format
+            const currentKey = `${now.getFullYear()}-${now.getMonth()}`;
+            
+            // Filter out current month (already shown in main stats)
+            const historyMonths = sortedMonths.filter(m => `${m.year}-${m.month}` !== currentKey);
+            
+            const monthNames = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+            
+            if (historyMonths.length === 0) {
+                historyCard.querySelector('#stats-history-list').innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-history"></i>
+                        <p>Henüz geçmiş veri yok</p>
+                    </div>
+                `;
+            } else {
+                historyCard.querySelector('#stats-history-list').innerHTML = historyMonths.slice(0, 6).map(m => {
+                    // Validate month index
+                    const monthName = (m.month >= 0 && m.month <= 11) ? monthNames[m.month] : 'Bilinmeyen';
+                    const balanceClass = m.balance > 0 ? 'positive' : (m.balance < 0 ? 'negative' : 'neutral');
+                    return `
+                        <div class="stats-history-item">
+                            <div class="stats-history-month">
+                                <div class="stats-history-icon green">
+                                    <i class="fas fa-calendar"></i>
+                                </div>
+                                <div class="stats-history-info">
+                                    <h4>${monthName} ${m.year}</h4>
+                                    <p>Kazanç: ${formatMoney(m.amount)} | Avans: ${formatMoney(m.advances)}</p>
+                                </div>
+                            </div>
+                            <div class="stats-history-amount ${balanceClass}">
+                                ${m.balance > 0 ? '+' : ''}${formatMoney(m.balance)}
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+        }
+
+        function deleteWorkLog() {
+            const logs = getWorkLogs();
+            delete logs[selectedDate];
+            saveWorkLogData(logs);
+            closeModal('day-modal');
+            updateCalendar();
+            updateStats();
+            showToast('Silindi!');
+        }
+
+        // ==================== ADVANCES ====================
+        function switchAdvanceTab(tab) {
+            advanceTab = tab;
+            document.querySelectorAll('#page-advances .tab').forEach(t => {
+                t.classList.remove('active');
+            });
+            document.querySelector(`#page-advances .tab[data-tab="${tab}"]`).classList.add('active');
+            renderAdvances();
+        }
+
+        function renderAdvances() {
+            const advances = getAdvances();
+            const list = advances[advanceTab] || [];
+            const now = new Date();
+            const currentYear = now.getFullYear();
+            const currentMonthNum = now.getMonth();
+
+            let monthTotal = 0;
+
+            const filteredList = list.filter(adv => {
+                const [year, month] = adv.date.split('-').map(Number);
+                if (year === currentYear && month === currentMonthNum) {
+                    monthTotal += adv.amount;
+                }
+                return true;
+            }).sort((a, b) => new Date(b.date) - new Date(a.date));
+
+            const container = document.getElementById('advances-list');
+
+            if (filteredList.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-hand-holding-usd"></i>
+                        <p>Henüz avans eklenmemiş</p>
+                    </div>
+                `;
+            } else {
+                container.innerHTML = filteredList.map(adv => `
+                    <div class="list-item">
+                        <div class="list-item-icon ${advanceTab === 'taken' ? 'green' : 'orange'}">
+                            <i class="fas ${advanceTab === 'taken' ? 'fa-check' : 'fa-clock'}"></i>
+                        </div>
+                        <div class="list-item-content">
+                            <div class="list-item-title">${formatMoney(adv.amount)}</div>
+                            <div class="list-item-desc">${formatDate(adv.date)} - ${adv.description || '-'}</div>
+                        </div>
+                        <button class="list-item-delete" onclick="deleteAdvance('${adv.id}')">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                `).join('');
+            }
+
+            // Summary
+            const monthNames = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+            document.getElementById('advances-summary').innerHTML = `
+                <div class="summary-card">
+                    <div class="summary-row total">
+                        <span>${monthNames[currentMonthNum]} Toplamı:</span>
+                        <span>${formatMoney(monthTotal)}</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        function openAdvanceModal() {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('advance-amount').value = '';
+            document.getElementById('advance-date').value = today;
+            document.getElementById('advance-desc').value = '';
+            selectAdvanceType('taken');
+            document.getElementById('advance-modal').classList.add('active');
+        }
+
+        function selectAdvanceType(type) {
+            selectedAdvanceType = type;
+            document.querySelectorAll('#advance-modal .radio-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            document.querySelector(`#advance-modal .radio-item[data-advance-type="${type}"]`)?.classList.add('active');
+        }
+
+        function saveAdvance() {
+            const amount = parseFloat(document.getElementById('advance-amount').value);
+            const date = document.getElementById('advance-date').value;
+            const desc = document.getElementById('advance-desc').value;
+
+            if (!amount || !date) {
+                showToast('Lütfen tutar ve tarih girin!');
+                return;
+            }
+
+            const advances = getAdvances();
+            advances[selectedAdvanceType].push({
+                id: 'adv_' + Date.now(),
+                amount: amount,
+                date: date,
+                description: desc
+            });
+            saveAdvances(advances);
+
+            closeModal('advance-modal');
+            renderAdvances();
+            updateStats();
+            showToast('Avans eklendi!');
+        }
+
+        function deleteAdvance(id) {
+            const advances = getAdvances();
+            advances[advanceTab] = advances[advanceTab].filter(a => a.id !== id);
+            saveAdvances(advances);
+            renderAdvances();
+            updateStats();
+            showToast('Silindi!');
+        }
+
+        // ==================== NOTES ====================
+        function renderNotes() {
+            const notes = getNotes().sort((a, b) => new Date(b.date) - new Date(a.date));
+
+            const container = document.getElementById('notes-list');
+
+            if (notes.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-sticky-note"></i>
+                        <p>Henüz not eklenmemiş</p>
+                    </div>
+                `;
+            } else {
+                container.innerHTML = notes.map(note => {
+                    const date = new Date(note.date + 'T12:00:00');
+                    const options = { day: 'numeric', month: 'long', year: 'numeric', weekday: 'long' };
+                    return `
+                        <div class="list-item" style="flex-direction: column; align-items: flex-start;">
+                            <div style="display: flex; width: 100%; align-items: center; justify-content: space-between;">
+                                <div style="display: flex; align-items: center; gap: 8px;">
+                                    <div class="list-item-icon green">
+                                        <i class="fas fa-calendar"></i>
+                                    </div>
+                                    <div class="list-item-content">
+                                        <div class="list-item-title">${date.toLocaleDateString('tr-TR', options)}</div>
+                                    </div>
+                                </div>
+                                <button class="list-item-delete" onclick="deleteNote('${note.id}')">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                            <div style="margin-top: 12px; padding-left: 52px; width: 100%;">
+                                <div style="font-size: 14px; color: var(--text); line-height: 1.5;">${note.content}</div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            // Update badge
+            const badge = document.getElementById('notes-badge');
+            if (notes.length > 0) {
+                badge.textContent = notes.length;
+                badge.style.display = 'block';
+            } else {
+                badge.style.display = 'none';
+            }
+        }
+
+        function openNoteModal(dateStr) {
+            if (!dateStr) {
+                dateStr = new Date().toISOString().split('T')[0];
+            }
+            document.getElementById('note-date').value = dateStr;
+            document.getElementById('note-content').value = '';
+            document.getElementById('note-modal').classList.add('active');
+        }
+
+        function saveNote() {
+            const content = document.getElementById('note-content').value;
+            const date = document.getElementById('note-date').value;
+
+            if (!content || !date) {
+                showToast('Lütfen not ve tarih girin!');
+                return;
+            }
+
+            const notes = getNotes();
+            notes.push({
+                id: 'note_' + Date.now(),
+                content: content,
+                date: date
+            });
+            saveNotes(notes);
+
+            closeModal('note-modal');
+            renderNotes();
+            showToast('Not eklendi!');
+        }
+
+        function deleteNote(id) {
+            const notes = getNotes().filter(n => n.id !== id);
+            saveNotes(notes);
+            renderNotes();
+            showToast('Silindi!');
+        }
+
+        // ==================== REMINDER ====================
+        function checkReminder() {
+            const hour = new Date().getHours();
+            const today = new Date().toISOString().split('T')[0];
+            const logs = getWorkLogs();
+
+            // Show reminder if after 19:00, no work logged for today, and no recent note
+            if (hour >= 19 && !logs[today]) {
+                const notes = getNotes();
+                const hasTodayNote = notes.some(n => n.date === today);
+
+                if (!hasTodayNote) {
+                    setTimeout(() => {
+                        document.getElementById('reminder-overlay').classList.add('active');
+                        document.getElementById('reminder-popup').classList.add('active');
+                    }, 1000);
+                }
+            }
+        }
+
+        function closeReminder() {
+            document.getElementById('reminder-overlay').classList.remove('active');
+            document.getElementById('reminder-popup').classList.remove('active');
+        }
+
+        function addTodayAndClose() {
+            openDayModal();
+            closeReminder();
+        }
+
+        // ==================== MONTH CHANGE ====================
+        function checkMonthChange() {
+            const now = new Date();
+            const carryOver = getCarryOver();
+
+            // Check if we need to create new carry over
+            const lastMonth = new Date(now.getFullYear(), now.getMonth() - 1, 1);
+            const settings = getSettings();
+            const logs = getWorkLogs();
+            const advances = getAdvances();
+
+            let lastMonthAmount = 0;
+            let lastMonthAdvances = 0;
+
+            Object.keys(logs).forEach(date => {
+                const [year, month] = date.split('-').map(Number);
+                const logDate = new Date(year, month - 1, 1);
+                if (logDate.getFullYear() === lastMonth.getFullYear() && logDate.getMonth() === lastMonth.getMonth()) {
+                    const log = logs[date];
+                    
+                    // Support both formats
+                    if (log.type) {
+                        // Old format
+                        if (log.type === 'fullday') {
+                            lastMonthAmount += settings.dailyWage;
+                        } else if (log.type === 'hourly') {
+                            lastMonthAmount += (log.hours || 0) * settings.hourlyWage;
+                        } else if (log.type === 'manual') {
+                            lastMonthAmount += log.amount || 0;
+                        }
+                    } else {
+                        // New format
+                        if (log.hasFullDay) {
+                            lastMonthAmount += settings.dailyWage;
+                        }
+                        if (log.overtimeHours) {
+                            lastMonthAmount += (log.overtimeHours || 0) * settings.hourlyWage;
+                        }
+                        if (log.manualAmount) {
+                            lastMonthAmount = (lastMonthAmount - (log.hasFullDay ? settings.dailyWage : 0) - ((log.overtimeHours || 0) * settings.hourlyWage)) + log.manualAmount;
+                        }
+                    }
+                }
+            });
+
+            advances.taken.forEach(adv => {
+                const [year, monthStr, day] = adv.date.split('-').map(Number);
+                const month = monthStr - 1; // Convert from 1-indexed to 0-indexed
+                const advDate = new Date(year, month, 1);
+                if (advDate.getFullYear() === lastMonth.getFullYear() && advDate.getMonth() === lastMonth.getMonth()) {
+                    lastMonthAdvances += adv.amount;
+                }
+            });
+
+            // Update carry over (only if not already set for current month)
+            const currentMonthKey = `${now.getFullYear()}-${now.getMonth() + 1}`;
+            if (carryOver.month !== currentMonthKey) {
+                const newCarryOver = {
+                    amount: lastMonthAmount - lastMonthAdvances,
+                    month: currentMonthKey
+                };
+                setData('carryOver', newCarryOver);
+                updateStats();
+            }
+        }
+
+        // ==================== NAVIGATION ====================
+        function showPage(page) {
+            // Update page visibility
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('page-' + page)?.classList.add('active');
+
+            // Update nav
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            document.querySelector(`.nav-item[data-page="${page}"]`)?.classList.add('active');
+
+            // Update page-specific content
+            if (page === 'calendar') {
+                updateCalendar();
+            } else if (page === 'advances') {
+                renderAdvances();
+            } else if (page === 'notes') {
+                renderNotes();
+            } else if (page === 'home') {
+                updateStats();
+                updateWelcome();
+            } else if (page === 'settings') {
+                updateDayModalDesc();
+            }
+
+            // Close quick actions
+            document.getElementById('quick-actions').classList.remove('active');
+        }
+
+        // ==================== MODALS ====================
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        function toggleQuickActions() {
+            document.getElementById('quick-actions').classList.toggle('active');
+        }
+
+        // ==================== TOAST ====================
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('active');
+            setTimeout(() => toast.classList.remove('active'), 2000);
+        }
+
+        // ==================== UTILS ====================
+        function formatDate(dateStr) {
+            const date = new Date(dateStr + 'T12:00:00');
+            return date.toLocaleDateString('tr-TR', { day: 'numeric', month: 'short' });
+        }
+
+        // ==================== DATA MANAGEMENT ====================
+        function backupData() {
+            const data = {
+                settings: getData('settings'),
+                workLogs: getData('workLogs'),
+                advances: getData('advances'),
+                notes: getData('notes'),
+                carryOver: getData('carryOver'),
+                backupDate: new Date().toISOString()
+            };
+
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `yevmiye-yedek-${new Date().toISOString().split('T')[0]}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Yedek indirildi!');
+        }
+
+        function restoreData(input) {
+            const file = input.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const data = JSON.parse(e.target.result);
+
+                    if (data.settings) setData('settings', data.settings);
+                    if (data.workLogs) setData('workLogs', data.workLogs);
+                    if (data.advances) setData('advances', data.advances);
+                    if (data.notes) setData('notes', data.notes);
+                    if (data.carryOver) setData('carryOver', data.carryOver);
+
+                    // Reload
+                    location.reload();
+                    showToast('Veriler yüklendi!');
+                } catch (err) {
+                    showToast('Hata! Dosya geçersiz.');
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function clearAllData() {
+            if (confirm('Tüm verileriniz silinecek. Emin misiniz?')) {
+                localStorage.clear();
+                location.reload();
+            }
+        }
+
+        // ==================== START ====================
+        init();
+    </script>
+</body>
+</html>
